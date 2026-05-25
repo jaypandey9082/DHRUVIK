@@ -1,26 +1,239 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─── DESIGN SYSTEM TOKENS (DESIGN.md) ──────────────────────── */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-bg-base: #080808;
+  --color-bg-surface: #0C0C10;
+  --color-bg-elevated: #111118;
+
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-medium: rgba(255, 255, 255, 0.10);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  --color-text-primary: #F0F0F0;
+  --color-text-secondary: #A1A1B5;
+  --color-text-tertiary: #9A9AB0;
+
+  --color-accent: #0A9EF5;
+  --color-accent-dim: rgba(10, 158, 245, 0.12);
+  --color-accent-glow: rgba(10, 158, 245, 0.05);
+
+  --color-cta-text: #000000;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  /* Spacing */
+  --spacing-40: 160px;
+
+  /* Border radius */
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  /* Animation durations */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 600ms;
+  --duration-reveal: 800ms;
+
+  /* Keyframes */
+  --animate-fade-in-up: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+/* ─── CSS CUSTOM PROPERTIES ─────────────────────────────────── */
+
+:root {
+  --bg-base: #080808;
+  --bg-surface: #0C0C10;
+  --bg-elevated: #111118;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #F0F0F0;
+  --text-secondary: #A1A1B5;
+  --text-tertiary: #9A9AB0;
+
+  --accent: #0A9EF5;
+  --accent-dim: rgba(10, 158, 245, 0.12);
+  --accent-glow: rgba(10, 158, 245, 0.05);
+
+  --cta-text: #000000;
+}
+
+/* ─── BASE STYLES ───────────────────────────────────────────── */
+
+html {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── SELECTION ─────────────────────────────────────────────── */
+
+::selection {
+  background: rgba(10, 158, 245, 0.25);
+  color: #F0F0F0;
+}
+
+/* ─── CUSTOM SCROLLBAR ──────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(10, 158, 245, 0.2);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(10, 158, 245, 0.4);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+/* ─── FOCUS RING (A11Y) ─────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid #0A9EF5;
+  outline-offset: 3px;
+}
+
+/* ─── TYPOGRAPHY PRESETS ────────────────────────────────────── */
+
+.text-display {
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.text-h2 {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.10;
+  font-feature-settings: "ss01", "cv01";
+  text-wrap: balance;
+}
+
+.text-h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.20;
+}
+
+.text-body-large {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.70;
+}
+
+.text-body {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+.text-label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.50;
+}
+
+.text-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.text-mono {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+/* ─── HERO DOT GRID ────────────────────────────────────────── */
+
+.hero-dot-grid {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ─── CUSTOM CURSOR ─────────────────────────────────────────── */
+
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ─── TRUST BAR MARQUEE ─────────────────────────────────────── */
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+  /* Hardware acceleration for smooth scrolling */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+/* ─── FORMS ─────────────────────────────────────────────────── */
+
+@keyframes placeholder-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+.placeholder-pulse::placeholder {
+  animation: placeholder-pulse 2s ease-in-out infinite;
 }

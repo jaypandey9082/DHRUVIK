@@ -1,0 +1,301 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DHRUVIK - Infrastructure for the AI era.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#1e2020",
+                        "surface": "#121414",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffb77a",
+                        "secondary": "#c5c4dc",
+                        "on-tertiary-container": "#4b2600",
+                        "error": "#ffb4ab",
+                        "primary-container": "#0a9ef5",
+                        "inverse-on-surface": "#2f3131",
+                        "on-primary-container": "#003253",
+                        "primary-fixed": "#cee5ff",
+                        "on-secondary-fixed-variant": "#444559",
+                        "secondary-fixed": "#e1e0f9",
+                        "inverse-primary": "#00639c",
+                        "primary-fixed-dim": "#98cbff",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#b4b3ca",
+                        "on-primary-fixed": "#001d33",
+                        "secondary-container": "#444559",
+                        "on-primary": "#003354",
+                        "surface-bright": "#38393a",
+                        "on-tertiary-fixed": "#2e1500",
+                        "on-surface-variant": "#bec7d3",
+                        "on-background": "#e2e2e2",
+                        "on-secondary-fixed": "#191a2b",
+                        "surface-container-lowest": "#0c0f0f",
+                        "outline": "#89919d",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#4c2700",
+                        "primary": "#98cbff",
+                        "tertiary-fixed": "#ffdcc1",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-container-low": "#1a1c1c",
+                        "outline-variant": "#3f4852",
+                        "surface-container-highest": "#333535",
+                        "tertiary-container": "#e17e01",
+                        "on-surface": "#e2e2e2",
+                        "surface-tint": "#98cbff",
+                        "surface-container-high": "#282a2b",
+                        "surface-variant": "#333535",
+                        "on-tertiary-fixed-variant": "#6c3a00",
+                        "on-primary-fixed-variant": "#004a77",
+                        "surface-dim": "#121414",
+                        "secondary-fixed-dim": "#c5c4dc",
+                        "on-secondary": "#2e2f41",
+                        "background": "#121414",
+                        "tertiary-fixed-dim": "#ffb77a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "80px",
+                        "card-padding": "40px",
+                        "gutter": "24px",
+                        "section-v": "160px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": [
+                            "Geist"
+                        ],
+                        "headline-lg": [
+                            "Geist"
+                        ],
+                        "display-xl": [
+                            "Geist"
+                        ],
+                        "eyebrow-sm": [
+                            "Geist"
+                        ],
+                        "mono-label": [
+                            "Geist Mono"
+                        ],
+                        "body-md": [
+                            "Geist"
+                        ]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": [
+                            "32px",
+                            {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "800"
+                            }
+                        ],
+                        "headline-lg": [
+                            "48px",
+                            {
+                                "lineHeight": "1.05",
+                                "letterSpacing": "-0.03em",
+                                "fontWeight": "800"
+                            }
+                        ],
+                        "display-xl": [
+                            "80px",
+                            {
+                                "lineHeight": "1.05",
+                                "letterSpacing": "-0.04em",
+                                "fontWeight": "800"
+                            }
+                        ],
+                        "eyebrow-sm": [
+                            "11px",
+                            {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "0.14em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "mono-label": [
+                            "13px",
+                            {
+                                "lineHeight": "1.4",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "body-md": [
+                            "16px",
+                            {
+                                "lineHeight": "1.65",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #080808;
+            color: #e2e2e2;
+        }
+        
+        .trust-bar {
+            background-color: rgba(255,255,255,0.015);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        
+        .card-hover-effect .explore-link {
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover-effect:hover .explore-link {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col pt-32">
+<!-- Top Navigation (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/5">
+<div class="flex justify-between items-center max-w-desktop mx-auto px-8 py-4"><div class="flex items-center gap-2">
+<img alt="DHRUVIK Logo" class="h-16 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5O97okaqYMIrxnfHZj20kWFZ6CzI5c8c4NDH5TeDsMELcLB-2Jp0g_opw0ivJK7tt2r2FvxoVNBwhukXTbQHmbHFVG2PKlXnIL42nNgut4QO0RZCwFJyIs4A_Lt3Z6ytdnv4uUegjXIKggAibvPneFxSlu32W-SwqviAD2QprYmveVLEXpCSX4YSBD7z3_64CZ_KqpChRK3DY2vVTz2Hw5GBHcfa_OKtdAy5d5Teqxc976pVNKuWzHKbSoXGYjvWrvMp-NKncZM4">
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md py-1" href="#">Systems</a>
+<a class="text-[#0A9EF5] font-bold border-b-2 border-[#0A9EF5] pb-1 font-body-md text-body-md" href="#">Infrastructure</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md py-1" href="#">Security</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md py-1" href="#">Docs</a>
+</nav>
+<div class="flex items-center gap-4 hidden md:flex">
+<a class="text-on-surface font-body-md text-body-md hover:text-white/80 transition-colors" href="#">Log In</a>
+<a class="bg-[#0A9EF5] text-[#000000] font-body-md text-body-md font-bold px-6 py-2 rounded transition-all duration-200 hover:bg-white/90" href="#">Get Started</a>
+</div></div>
+</header>
+<main class="flex-grow flex flex-col">
+<!-- SECTION A — TRUST BAR -->
+<section class="trust-bar w-full flex items-center py-[180px]">
+<div class="max-w-[1440px] mx-auto w-full px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-[12px] uppercase tracking-wider text-[#555568] font-semibold whitespace-nowrap">
+                    Trusted by businesses across industries
+                </div>
+<div class="flex flex-wrap items-center gap-6 md:gap-10 justify-center md:justify-end">
+<span class="text-white/40 font-bold tracking-[0.15em] uppercase text-sm md:text-base">Fintech</span>
+<span class="text-white/40 font-bold tracking-[0.15em] uppercase text-sm md:text-base">Healthcare</span>
+<span class="text-white/40 font-bold tracking-[0.15em] uppercase text-sm md:text-base">E-commerce</span>
+<span class="text-white/40 font-bold tracking-[0.15em] uppercase text-sm md:text-base">Real Estate</span>
+<span class="text-white/40 font-bold tracking-[0.15em] uppercase text-sm md:text-base">EdTech</span>
+<span class="text-white/40 font-bold tracking-[0.15em] uppercase text-sm md:text-base">Manufacturing</span>
+</div>
+</div>
+</section>
+<!-- SECTION B — SERVICES -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-[180px]">
+<div class="flex flex-col items-center text-center mb-16">
+<span class="font-eyebrow-sm text-eyebrow-sm text-[#0A9EF5] mb-4 uppercase tracking-[0.14em]">WHAT WE BUILD</span>
+<h2 class="font-headline-lg text-[48px] font-extrabold tracking-[-0.04em] text-white mb-6">Infrastructure for the AI era.</h2>
+<p class="text-white/70 font-body-md text-[16px] max-w-[560px] mx-auto">
+                    Four integrated disciplines. One system. Your growth.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Card 01 -->
+<div class="bg-[#0c0c10] border border-white/10 rounded-[4px] p-[40px] relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#0A9EF5]/40 hover:bg-[#0A9EF5]/[0.02] hover:shadow-[0_0_20px_rgba(10,158,245,0.05)] card-hover-effect group cursor-pointer flex flex-col h-full">
+<div class="flex justify-between items-start mb-12">
+<span class="material-symbols-outlined text-[#0A9EF5]" style="font-variation-settings: 'wght' 300; font-size: 32px;">memory</span>
+<span class="font-mono-label text-mono-label text-[#8A8AA0]">01</span>
+</div>
+<h3 class="text-[24px] font-bold text-white mb-3">AI Automation Systems</h3>
+<p class="text-[16px] text-white/70 mb-8 flex-grow">
+                        Intelligent workflows that scale with your business. We engineer robust AI pipelines to automate complex decision-making processes.
+                    </p>
+<div class="mt-auto">
+<span class="text-[#0A9EF5] text-[14px] font-bold explore-link flex items-center gap-2">
+                            Explore <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</span>
+</div>
+</div>
+<!-- Card 02 -->
+<div class="bg-[#0c0c10] border border-white/10 rounded-[4px] p-[40px] relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#0A9EF5]/40 hover:bg-[#0A9EF5]/[0.02] hover:shadow-[0_0_20px_rgba(10,158,245,0.05)] card-hover-effect group cursor-pointer flex flex-col h-full">
+<div class="flex justify-between items-start mb-12">
+<span class="material-symbols-outlined text-[#0A9EF5]" style="font-variation-settings: 'wght' 300; font-size: 32px;">web</span>
+<span class="font-mono-label text-mono-label text-[#8A8AA0]">02</span>
+</div>
+<h3 class="text-[24px] font-bold text-white mb-3">Website &amp; Digital Products</h3>
+<p class="text-[16px] text-white/70 mb-8 flex-grow">
+                        High-performance interfaces designed for conversion. We build modular, scalable frontends that deliver exceptional user experiences.
+                    </p>
+<div class="mt-auto">
+<span class="text-[#0A9EF5] text-[14px] font-bold explore-link flex items-center gap-2">
+                            Explore <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</span>
+</div>
+</div>
+<!-- Card 03 -->
+<div class="bg-[#0c0c10] border border-white/10 rounded-[4px] p-[40px] relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#0A9EF5]/40 hover:bg-[#0A9EF5]/[0.02] hover:shadow-[0_0_20px_rgba(10,158,245,0.05)] card-hover-effect group cursor-pointer flex flex-col h-full">
+<div class="flex justify-between items-start mb-12">
+<span class="material-symbols-outlined text-[#0A9EF5]" style="font-variation-settings: 'wght' 300; font-size: 32px;">account_tree</span>
+<span class="font-mono-label text-mono-label text-[#8A8AA0]">03</span>
+</div>
+<h3 class="text-[24px] font-bold text-white mb-3">Business Process Automation</h3>
+<p class="text-[16px] text-white/70 mb-8 flex-grow">
+                        Streamline operations and reduce overhead. We integrate disparate systems to create unified, autonomous business environments.
+                    </p>
+<div class="mt-auto">
+<span class="text-[#0A9EF5] text-[14px] font-bold explore-link flex items-center gap-2">
+                            Explore <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</span>
+</div>
+</div>
+<!-- Card 04 -->
+<div class="bg-[#0c0c10] border border-white/10 rounded-[4px] p-[40px] relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#0A9EF5]/40 hover:bg-[#0A9EF5]/[0.02] hover:shadow-[0_0_20px_rgba(10,158,245,0.05)] card-hover-effect group cursor-pointer flex flex-col h-full">
+<div class="flex justify-between items-start mb-12">
+<span class="material-symbols-outlined text-[#0A9EF5]" style="font-variation-settings: 'wght' 300; font-size: 32px;">dns</span>
+<span class="font-mono-label text-mono-label text-[#8A8AA0]">04</span>
+</div>
+<h3 class="text-[24px] font-bold text-white mb-3">Digital Infrastructure &amp; Strategy</h3>
+<p class="text-[16px] text-white/70 mb-8 flex-grow">
+                        Future-proof architectures tailored for rapid growth. We design and deploy resilient cloud infrastructures that support enterprise-grade demands.
+                    </p>
+<div class="mt-auto">
+<span class="text-[#0A9EF5] text-[14px] font-bold explore-link flex items-center gap-2">
+                            Explore <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-[80px] border-t border-white/5 bg-surface mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-desktop mx-auto px-margin-mobile md:px-margin-desktop gap-gutter">
+<div class="font-headline-lg text-headline-lg font-black text-on-surface flex items-center gap-4">
+<img alt="DHRUVIK Logo" class="h-8 w-auto object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2tnXZhmPbcqzU18AHL2OvjQP-SNH4HEF1JoFapq5Z5-QQafCQN5rO51Wd8zjaeaAOzgtZug4lMQ-Blht-lcaS4caUOvtI9cUFScJBvrfCLkMdKiv2JiDUcxitsrXUHVM-xL-3lrREOLSwTX1B9qaLVP-l696dyUrP6eULMpJhpeyxd7gizM6ZLIX3-mAmkR79WvQ8dptyKtO27pYaWriNUca7SpS9JnZwISTe4-q48bC13UFsdfjs9oVmEJPBaOnM9Zq0vlM2ONo">
+<span class="text-on-surface-variant font-mono-label text-mono-label">© 2024 DHRUVIK Systems. All rights reserved.</span>
+</div>
+<div class="flex gap-6 mt-6 md:mt-0">
+<a class="text-on-surface-variant hover:text-[#0A9EF5] transition-colors font-mono-label text-mono-label" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-[#0A9EF5] transition-colors font-mono-label text-mono-label" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-[#0A9EF5] transition-colors font-mono-label text-mono-label" href="#">Status</a>
+<a class="text-on-surface-variant hover:text-[#0A9EF5] transition-colors font-mono-label text-mono-label" href="#">Network</a>
+</div>
+</div>
+</footer>
+
+
+</body></html>
