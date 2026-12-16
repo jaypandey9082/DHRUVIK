@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dhruvik.co.in
 
-## Getting Started
+Website for DHRUVIK, a Mumbai studio that builds AI automation, WhatsApp lead systems, internal tools and websites.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What |
+|---|---|
+| `src/app/` | Routes: `/`, `/work`, `/work/[slug]`, `/services`, `/services/[slug]`, `/audit`, `/about`, `/contact`, `/privacy`, 404, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx` |
+| `src/content/site.ts` | All site copy and contact details |
+| `src/content/services.ts` | The four services (one page each) |
+| `src/content/work.ts` | Anonymised case studies (one page each) |
+| `src/components/sections/` | Page sections, header, footer, contact form |
+| `src/components/ui/` | Design-system pieces: Button, Card, Pill, TerminalCard, RevealText, Logo |
+| `src/components/providers/` | Lenis smooth scroll, cream/charcoal stage flip |
+| `src/components/three/` | 3D scene and hero fragments |
+| `src/components/interactive/` | Terminal hero, WhatsApp demo, system configurator |
+| `DESIGN.md` | Design tokens, components, motion and the home-page integration contract |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing copy
 
-## Learn More
+Change text in `src/content/*.ts`; pages read from there. Search the repo for `TODO(Jay)` for facts that still need confirming (business email, prices, some project stacks).
 
-To learn more about Next.js, take a look at the following resources:
+## Privacy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact and audit forms do not send data anywhere. They open WhatsApp (`wa.me`) or the visitor's email app with a pre-filled message. There are no analytics or tracking cookies; fonts are self-hosted by `next/font`. If you add analytics, a CRM form or a newsletter tool, update `/privacy` first.

@@ -1,72 +1,91 @@
-"use client";
-
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { motion, type HTMLMotionProps } from "framer-motion";
-import { forwardRef } from "react";
 
-type ButtonVariant = "primary" | "ghost" | "link";
-type ButtonSize = "sm" | "md" | "lg";
+type Variant = "primary" | "secondary" | "whatsapp" | "ghost";
+type Size = "md" | "lg";
 
-const variantClasses: Record<ButtonVariant, string> = {
+const base =
+  "group inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-out active:translate-y-px disabled:opacity-50 disabled:pointer-events-none";
+
+const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-cta-text font-semibold rounded-md hover:brightness-[1.08] hover:scale-[1.02] transition-all duration-base ease-in-out focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[rgba(10,158,245,0.5)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:brightness-100",
-  ghost:
-    "border border-[rgba(10,158,245,0.35)] text-text-primary rounded-md hover:border-[rgba(10,158,245,0.65)] hover:bg-[rgba(10,158,245,0.04)] transition-all duration-base focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[rgba(10,158,245,0.5)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent",
-  link:
-    "text-accent hover:underline underline-offset-4 transition-all duration-base bg-transparent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[rgba(10,158,245,0.5)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:no-underline",
+    "bg-fg text-bg hover:bg-fg-2 shadow-[0_6px_20px_-10px_rgba(20,20,20,0.6)]",
+  secondary:
+    "border border-fg/20 text-fg hover:border-fg/50 hover:bg-fg/[0.04]",
+  whatsapp:
+    "bg-fg text-bg hover:bg-fg-2 shadow-[0_6px_20px_-10px_rgba(20,20,20,0.6)]",
+  ghost: "text-fg hover:text-accent-text",
 };
 
-const sizeClasses: Record<ButtonSize, string> = {
-  sm: "px-5 py-2.5 text-xs",
-  md: "px-7 py-3.5 text-sm",
-  lg: "px-9 py-4 text-base",
+const sizes: Record<Size, string> = {
+  md: "h-11 px-5 text-[15px]",
+  lg: "h-13 px-6 text-base",
 };
 
-interface ButtonProps extends Omit<HTMLMotionProps<"button">, "ref"> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  className?: string;
-  children: React.ReactNode;
-  href?: string;
+export function buttonClasses(variant: Variant = "primary", size: Size = "md", className?: string) {
+  return cn(base, variants[variant], variant === "ghost" ? "h-auto px-0" : sizes[size], className);
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  function Button(
-    { variant = "primary", size = "md", className, children, href, ...props },
-    ref,
-  ) {
-    const classes = cn(
-      "inline-flex items-center justify-center gap-2 cursor-pointer select-none min-h-[44px] min-w-[44px]",
-      variantClasses[variant],
-      variant !== "link" && sizeClasses[size],
-      className,
-    );
+function GreenDot() {
+  return (
+    <span aria-hidden="true" className="relative flex size-2">
+      <span className="absolute inline-flex size-full rounded-full bg-term-green opacity-60 motion-safe:animate-ping [animation-duration:2.4s]" />
+      <span className="relative inline-flex size-2 rounded-full bg-term-green" />
+    </span>
+  );
+}
 
-    if (href) {
-      return (
-        <motion.a
-          href={href}
-          className={classes}
-          whileTap={props.disabled ? undefined : { scale: 0.97 }}
-          transition={{ duration: 0.2 }}
-          data-cursor={props.disabled ? "not-allowed" : "pointer"}
-        >
-          {children}
-        </motion.a>
-      );
-    }
+export function ButtonLink({
+  href,
+  children,
+  variant = "primary",
+  size = "md",
+  className,
+  external,
+  arrow,
+}: {
+  href: string;
+  children: React.ReactNode;
+  variant?: Variant;
+  size?: Size;
+  className?: string;
+  /** Opens in a new tab with an outbound arrow. */
+  external?: boolean;
+  /** Show a trailing arrow. */
+  arrow?: boolean;
+}) {
+  const content = (
+    <>
+      {variant === "whatsapp" && <GreenDot />}
+      <span>{children}</span>
+      {external && variant !== "whatsapp" && (
+        <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      )}
+      {arrow && !external && (
+        <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
+      )}
+      {external && <span className="sr-only"> (opens in a new tab)</span>}
+    </>
+  );
 
+  const cls = buttonClasses(variant, size, className);
+
+  if (external || /^(https?:|mailto:|tel:)/.test(href)) {
     return (
-      <motion.button
-        ref={ref}
-        className={classes}
-        whileTap={props.disabled ? undefined : { scale: 0.97 }}
-        transition={{ duration: 0.2 }}
-        data-cursor={props.disabled ? "not-allowed" : "pointer"}
-        {...props}
+      <a
+        href={href}
+        className={cls}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
-        {children}
-      </motion.button>
+        {content}
+      </a>
     );
-  },
-);
+  }
+
+  return (
+    <Link href={href} className={cls}>
+      {content}
+    </Link>
+  );
+}

@@ -1,19 +1,17 @@
 import { cn } from "@/lib/utils";
 
-interface ContainerProps {
-  children: React.ReactNode;
-  className?: string;
-  as?: React.ElementType;
-}
-
 export function Container({
-  children,
   className,
-  as: Component = "div",
-}: ContainerProps) {
+  children,
+  as: Tag = "div",
+}: {
+  className?: string;
+  children: React.ReactNode;
+  as?: "div" | "section" | "header" | "footer" | "nav";
+}) {
   return (
-    <Component className={cn("mx-auto max-w-[1280px] px-5 md:px-10 lg:px-20", className)}>
+    <Tag className={cn("mx-auto w-full max-w-[1200px] px-5 sm:px-8", className)}>
       {children}
-    </Component>
+    </Tag>
   );
 }

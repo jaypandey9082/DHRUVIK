@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/services/websites", destination: "/services/website-development", permanent: true },
+      {
+        source: "/services/crm-whatsapp-lead-systems",
+        destination: "/services/whatsapp-crm-lead-systems",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

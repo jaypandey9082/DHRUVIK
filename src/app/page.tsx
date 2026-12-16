@@ -1,62 +1,64 @@
-import dynamic from "next/dynamic";
-import { Container } from "@/components/ui";
+import type { Metadata } from "next";
+import { SceneRoot } from "@/components/three";
+import { StageTheme } from "@/components/providers/StageTheme";
+import { Hero } from "@/components/sections/Hero";
+import { ProofStrip } from "@/components/sections/ProofStrip";
+import { Problems } from "@/components/sections/Problems";
+import { Story } from "@/components/sections/Story";
+import { FlowDemo } from "@/components/sections/FlowDemo";
+import { Pillars } from "@/components/sections/Pillars";
+import { CaseTeaser } from "@/components/sections/CaseTeaser";
+import { Creative } from "@/components/sections/Creative";
+import { Process } from "@/components/sections/Process";
+import { FounderLine } from "@/components/sections/FounderLine";
+import { Engagements } from "@/components/sections/Engagements";
+import { AuditCta } from "@/components/sections/AuditCta";
+import { Faq } from "@/components/sections/Faq";
+import { CloseBeat } from "@/components/sections/CloseBeat";
 
-import { Navbar } from "@/components/sections/Navbar";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { ParticleBackground } from "@/components/sections/ParticleBackground";
-import { ContactModal } from "@/components/sections/ContactModal";
-import { Footer } from "@/components/sections/Footer";
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
-// Lazy load below-fold sections
-const ServicesSection = dynamic(() => import("@/components/sections/ServicesSection").then((mod) => mod.ServicesSection));
-const ProcessSection = dynamic(() => import("@/components/sections/ProcessSection").then((mod) => mod.ProcessSection));
-const PortfolioSection = dynamic(() => import("@/components/sections/PortfolioSection").then((mod) => mod.PortfolioSection));
-const TestimonialsSection = dynamic(() => import("@/components/sections/TestimonialsSection").then((mod) => mod.TestimonialsSection));
-const CTASection = dynamic(() => import("@/components/sections/CTASection").then((mod) => mod.CTASection));
-
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <ParticleBackground />
-      <Navbar />
+      {/* Fixed full-viewport 3D layer behind all content. */}
+      <SceneRoot />
+      <StageTheme />
 
-      <main id="main-content" className="relative z-10">
-        <HeroSection />
-
-        <section className="py-10 border-y border-border-subtle bg-bg-surface/20 overflow-hidden">
-          <Container className="flex items-center">
-            {/* UPGRADE 3: Trust statement prefix */}
-            <span className="text-[12px] text-[#555568] uppercase tracking-[0.14em] font-semibold mr-6 flex-shrink-0">
-              Working across
-            </span>
-            
-            {/* UPGRADE 4: Gradient fade edges */}
-            <div className="flex-1 overflow-hidden marquee-mask relative flex items-center">
-              {/* UPGRADE 1: Marquee animation & duplication */}
-              <div className="flex items-center w-max animate-marquee hover:[animation-play-state:paused]">
-                {[...["Fintech", "Healthcare", "E-commerce", "Real Estate", "EdTech", "Manufacturing", "Logistics", "SaaS"], ...["Fintech", "Healthcare", "E-commerce", "Real Estate", "EdTech", "Manufacturing", "Logistics", "SaaS"]].map((ind, i) => (
-                  <div key={`${ind}-${i}`} className="flex items-center">
-                    <span className="text-text-tertiary font-bold tracking-[0.15em] uppercase text-sm select-none hover:text-text-secondary transition-colors whitespace-nowrap">
-                      {ind}
-                    </span>
-                    {/* UPGRADE 2: Item separator */}
-                    <span className="text-[#333344] mx-6 select-none font-bold">·</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        <ServicesSection />
-        <ProcessSection />
-        <PortfolioSection />
-        <TestimonialsSection />
-        <CTASection />
-      </main>
-
-      <Footer />
-      <ContactModal />
+      <Hero />
+      <ProofStrip />
+      <Problems />
+      <Story />
+      {/* "AI in action": tabbed demos, light interlude after the dark stage. */}
+      {/* Below the story: the browser skips layout and paint of these until they near the
+          viewport (content-visibility), which keeps the first render light on phones. */}
+      <div className="cv-auto">
+        <FlowDemo />
+      </div>
+      <div className="cv-auto">
+        <Pillars />
+      </div>
+      <div className="cv-auto">
+        <CaseTeaser />
+      </div>
+      <div className="cv-auto">
+        <Creative />
+      </div>
+      <div className="cv-auto">
+        <Process />
+        <FounderLine />
+      </div>
+      {/* TODO(Jay): testimonials section goes here once real, approved client quotes exist. */}
+      <div className="cv-auto">
+        <Engagements />
+        <AuditCta />
+      </div>
+      <div className="cv-auto">
+        <Faq />
+      </div>
+      <CloseBeat />
     </>
   );
 }
